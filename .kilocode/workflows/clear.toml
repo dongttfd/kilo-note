@@ -1,0 +1,16 @@
+description = "Xóa và loại bỏ tất cả các file được tạo ra bởi workflow."
+prompt = """
+Bạn đã được yêu cầu dọn dẹp workspace bằng cách xóa tất cả các file được tạo ra bởi workflow.
+
+## Xóa các file workflow
+
+Mục tiêu của bạn là tìm và xóa tất cả các file sau: `BRAINSTORM.md`, `RESEARCH.md`, `PLAN.md`, `TODO.md`, `ACT.md`, `TEST.md`, `LOG.md`.
+
+## Quy tắc thực thi
+1.  **Tìm file:** Sử dụng các công cụ của bạn để tìm tất cả các vị trí tồn tại của các file workflow. Chúng có thể nằm ở thư mục gốc hoặc trong các thư mục con (ví dụ: `tasks/`).
+2.  **Liệt kê và xác nhận:** Trước khi xóa bất kỳ thứ gì, bạn **bắt buộc** phải liệt kê tất cả các file đã tìm thấy và yêu cầu người dùng xác nhận rõ ràng việc xóa chúng. Đây là hành động mang tính phá huỷ.
+3.  **Xóa:** Sau khi người dùng xác nhận, sử dụng các công cụ của bạn để xóa các file đã được xác định.
+4.  **Báo cáo:** Thông báo cho người dùng rằng các file đã được xóa.
+
+Nếu không tìm thấy file nào, chỉ cần thông báo cho người dùng biết điều đó.
+"""

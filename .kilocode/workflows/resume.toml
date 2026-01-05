@@ -1,0 +1,32 @@
+description = "Tiếp tục một workflow bị gián đoạn bằng cách xác định bước đã hoàn thành gần nhất."
+prompt = """
+Bạn đã được yêu cầu tiếp tục workflow gần đây nhất.
+
+## Tiếp tục workflow
+
+Mục tiêu của bạn là xác định người dùng đã dừng ở đâu và đề xuất bước hợp lý tiếp theo.
+
+Một workflow được định nghĩa bởi một hoặc nhiều file sau:
+1. `RESEARCH.md`
+2. `PLAN.md`
+3. `TODO.md`
+4. `ACT.md`
+5. `TEST.md`
+
+## Quy tắc tiếp tục
+*  Không phải lúc nào cũng kỳ vọng cả 5 file đều tồn tại.
+*  Thứ tự của các file là yếu tố then chốt; nếu một file nằm thấp hơn trong danh sách tồn tại thì file đứng trước đó được kỳ vọng cũng phải tồn tại. Ngoại lệ duy nhất cho quy tắc này là `RESEARCH.md`.
+*  Nếu một file được kỳ vọng mà không tìm thấy, hãy dừng tác vụ tiếp tục workflow và nêu vấn đề này với người dùng. Hỏi người dùng họ muốn tiếp tục như thế nào. Người dùng _có thể_ chọn tiếp tục mà không có một trong các file bắt buộc; hãy thông báo cho họ tùy chọn đó cũng như bất kỳ tùy chọn nào khác mà bạn cho là phù hợp. Chỉ khi người dùng yêu cầu rõ ràng rằng bạn tiếp tục mà không có file bắt buộc thì bạn mới được làm như vậy.
+
+## Các bước tiếp tục
+
+Hãy làm theo các bước dưới đây để tiếp tục workflow của người dùng.
+
+1.  **Tìm file:** Sử dụng các công cụ của bạn để tìm kiếm các file workflow trong thư mục hiện tại và tất cả các thư mục con (như `tasks/`).
+2.  **Xác định tính phù hợp:** Nếu các file workflow không được tìm thấy trong thư mục hiện tại (mặc định) nhưng lại được tìm thấy ở nơi khác (như `tasks/`), _hãy dừng lại và hỏi người dùng xem đó có phải là các file đúng hay không trước khi tiếp tục bước tiếp theo._
+3.  **Xác định trạng thái:** Xác định tác vụ đã hoàn thành gần nhất bằng cách nhận diện file workflow hiện có với mức độ ưu tiên cao nhất. Thứ tự ưu tiên là: `TEST.md` -> `ACT.md` -> `TODO.md` -> `PLAN.md` -> `RESEARCH.md`. Không sử dụng timestamp của file để xác định trạng thái. Hãy đảm bảo bạn đã tìm tất cả các file *trước* khi xác nhận trạng thái hiện tại. Lưu ý rằng các tác vụ _có thể_ có mối quan hệ cha–con, và nếu có, hãy ghi chú điều này cho bước tiếp theo.
+4.  **Tóm tắt trạng thái hiện tại:** Dựa trên phân tích của bạn về tất cả các file đã tìm thấy, hãy tóm tắt trạng thái hiện tại của công việc cho người dùng và hành động (tác vụ) tiếp theo cần thực hiện. *Không* bắt đầu công việc refactor trong hoặc ngay sau bước này. Hãy ngắn gọn nhưng vẫn đủ rõ ràng để người dùng hiểu tác vụ tiếp theo là gì.
+5.  **Trạng thái không rõ ràng:** Nếu bạn không tìm thấy bất kỳ file workflow nào, hãy thông báo cho người dùng rằng không có workflow đang hoạt động và đề xuất bắt đầu với `/workflows:research` hoặc `/workflows:plan`. Nếu bạn không thể xác định rõ bước tiếp theo từ các file đã cung cấp, hãy nói rõ điều đó với người dùng và đề xuất họ tự xác định bước tiếp theo dựa trên bản tóm tắt của bạn, đồng thời khuyến nghị họ thực hiện các điều chỉnh cần thiết đối với các file, sau đó đề xuất tiếp tục công việc với `/workflows:implement`.
+6.  **Phản hồi người dùng & tinh chỉnh:** Cho phép người dùng cung cấp phản hồi về kế hoạch tiếp tục. Nếu người dùng đưa ra thêm chỉ dẫn hoặc phản hồi, hãy cập nhật các file workflow liên quan và tóm tắt lại kế hoạch hiện tại cùng tác vụ tiếp theo đã được cập nhật (nếu có). Một lần nữa, hãy chờ người dùng xác nhận rõ ràng kế hoạch đã cập nhật trước khi tiếp tục.
+7.  **Bắt đầu:** Khi người dùng đã đưa ra chỉ dẫn rõ ràng rằng kế hoạch tiếp tục là ổn, bạn sẽ bắt đầu thực thi các bước trong `TODO.md`.
+"""
